@@ -25,8 +25,9 @@
   --spacing-10: 40px;
   --spacing-12: 48px;
 
-  --tab-height: 40px;
+  --tab-height: 70px;
   --tab-radius: 999px;
+  --tab-icon-size: 48px;
   --font-sans: "Inter", "SF Pro Display", system-ui, sans-serif;
 }
 
@@ -54,5 +55,19 @@ body {
 
   .tab-item-inactive {
     @apply bg-transparent text-slate-600;
+  }
+
+  .tab-icon-container {
+    @apply items-center justify-center rounded-full;
+    width: var(--tab-icon-size);
+    height: var(--tab-icon-size);
+  }
+
+  .tab-icon-container-active {
+    @apply bg-primary-soft;
+  }
+
+  .tab-icon-container-inactive {
+    @apply bg-white;
   }
 }

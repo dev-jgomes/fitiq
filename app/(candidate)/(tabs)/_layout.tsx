@@ -1,75 +1,63 @@
-import { colors } from "@/theme/colors";
-import { Tabs } from "expo-router";
 import {
-  Brain,
-  BriefcaseBusiness,
-  CircleUserRound,
-  House,
-} from "lucide-react-native";
+  getTabBarIconStyle,
+  getTabBarItemStyle,
+  getTabBarStyle,
+  getTabIconColor,
+  getTabIconContainerStyle,
+} from "@/constants/theme";
+import { Tabs } from "expo-router";
+import type { ComponentType } from "react";
+import { View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { candidateTabs } from "../../../constants/tabs";
+
+type TabIconProps = {
+  focused: boolean;
+  icon: ComponentType<{ color?: string; size?: number }>;
+};
 
 export default function CandidateTabsLayout() {
+  const insets = useSafeAreaInsets();
+
+  const TabIcon = ({ focused, icon }: TabIconProps) => {
+    const Icon = icon;
+
+    return (
+      <View
+        className={
+          focused
+            ? "tab-icon-container tab-icon-container-active"
+            : "tab-icon-container tab-icon-container-inactive"
+        }
+        style={getTabIconContainerStyle(focused)}
+      >
+        <Icon color={getTabIconColor(focused)} size={24} />
+      </View>
+    );
+  };
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-
-        tabBarShowLabel: true,
-
-        tabBarActiveTintColor: colors.primary,
-
-        tabBarInactiveTintColor: colors.dark,
-
-        tabBarStyle: {
-          backgroundColor: colors.surface,
-          height: 70,
-          paddingBottom: 10,
-          paddingTop: 10,
-        },
+        tabBarLabelVisibilityMode: "unlabeled",
+        tabBarStyle: getTabBarStyle(insets.bottom),
+        tabBarItemStyle: getTabBarItemStyle(),
+        tabBarIconStyle: getTabBarIconStyle(),
       }}
     >
-      <Tabs.Screen
-        name="home"
-        options={{
-          title: "Home",
-
-          tabBarIcon: ({ color, size }: { color: string; size: number }) => (
-            <House color={color} size={size} />
-          ),
-        }}
-      />
-
-      <Tabs.Screen
-        name="jobs"
-        options={{
-          title: "Jobs",
-
-          tabBarIcon: ({ color, size }: { color: string; size: number }) => (
-            <BriefcaseBusiness color={color} size={size} />
-          ),
-        }}
-      />
-
-      <Tabs.Screen
-        name="assessment"
-        options={{
-          title: "Assessment",
-
-          tabBarIcon: ({ color, size }: { color: string; size: number }) => (
-            <Brain color={color} size={size} />
-          ),
-        }}
-      />
-
-      <Tabs.Screen
-        name="profile"
-        options={{
-          title: "Profile",
-
-          tabBarIcon: ({ color, size }: { color: string; size: number }) => (
-            <CircleUserRound color={color} size={size} />
-          ),
-        }}
-      />
+      {candidateTabs.map((tab) => (
+        <Tabs.Screen
+          key={tab.name}
+          name={tab.name}
+          options={{
+            title: tab.title,
+            tabBarIcon: ({ focused }) => (
+              <TabIcon focused={focused} icon={tab.icon} />
+            ),
+          }}
+        />
+      ))}
     </Tabs>
   );
 }

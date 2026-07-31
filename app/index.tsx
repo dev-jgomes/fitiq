@@ -4,7 +4,7 @@ export default function Index() {
   // TODO:
   // Replace this with Clerk authentication later.
 
-  const isAuthenticated = false; // Replace this with actual authentication logic
+  const isAuthenticated = true; // Replace this with actual authentication logic
   const role = "candidate"; // candidate | recruiter
 
   if (!isAuthenticated) {
@@ -12,8 +12,8 @@ export default function Index() {
   }
 
   if (role === "candidate") {
-    return <Redirect href="/(candidate)/(tabs)/home" />;
+    return <Redirect href="/(candidate)/(tabs)" />;
   }
 
-  return <Redirect href="/(recruiter)/(tabs)/home" />;
+  return <Redirect href="/(recruiter)/(tabs)" />;
 }
