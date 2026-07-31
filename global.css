@@ -28,14 +28,18 @@
   --tab-height: 70px;
   --tab-radius: 999px;
   --tab-icon-size: 48px;
-  --font-sans: "Inter", "SF Pro Display", system-ui, sans-serif;
+
+  --font-sans: sans-regular;
+  --font-sans-extra-bold: sans-extra-bold;
+  --font-sans-bold: sans-bold;
+  --font-sans-semi-bold: sans-semi-bold;
+  --font-sans-medium: sans-medium;
+  --font-sans-regular: sans-regular;
+  --font-sans-light: sans-light;
 }
 
 :root {
   color-scheme: light;
-}
-
-body {
   font-family: var(--font-sans);
 }
 
