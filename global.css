@@ -1,0 +1,58 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+@import "nativewind/theme";
+
+@theme {
+  --color-primary: #2563eb;
+  --color-primary-soft: #dbeafe;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-dark: #0f172a;
+
+  --spacing-0: 0px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+
+  --tab-height: 40px;
+  --tab-radius: 999px;
+  --font-sans: "Inter", "SF Pro Display", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+@layer utilities {
+  .tab-shell {
+    @apply flex-row items-center rounded-full bg-slate-100 p-1;
+  }
+
+  .tab-item {
+    @apply items-center justify-center rounded-full px-3;
+    min-height: var(--tab-height);
+  }
+
+  .tab-item-active {
+    @apply bg-primary text-white;
+  }
+
+  .tab-item-inactive {
+    @apply bg-transparent text-slate-600;
+  }
+}
