@@ -11,7 +11,7 @@ export default function Index() {
     return <Redirect href="/(auth)/sign-in" />;
   }
 
-  if (role === "candidate") {
+  if (role !== "candidate") {
     return <Redirect href="/(candidate)/(tabs)" />;
   }
 

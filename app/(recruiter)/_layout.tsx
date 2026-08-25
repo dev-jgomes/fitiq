@@ -1,11 +1,10 @@
 import { Slot } from "expo-router";
-import { Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function RecruiterLayout() {
   return (
-    <View style={{ flex: 1 }}>
-      <Text>Recruiter Layout</Text>
+    <SafeAreaView style={{ flex: 1 }} edges={["top", "bottom"]}>
       <Slot />
-    </View>
+    </SafeAreaView>
   );
 }

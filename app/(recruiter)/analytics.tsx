@@ -1,9 +1,21 @@
-import { Text, View } from "react-native";
+import { useRouter } from "expo-router";
+import { Pressable, Text, View } from "react-native";
 
-export default function AnalyticsScreen() {
+export default function RecruiterAnalytics() {
+  const router = useRouter();
+
   return (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Text>Analytics Screen</Text>
+    <View className="flex-1 p-4">
+      <Pressable
+        onPress={() => router.back()}
+        accessibilityRole="button"
+        accessibilityLabel="Back"
+        className="mb-4"
+      >
+        <Text className="text-blue-600">Back</Text>
+      </Pressable>
+
+      <Text className="text-xl font-bold">Analytics (stub)</Text>
     </View>
   );
 }

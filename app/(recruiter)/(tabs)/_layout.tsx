@@ -1,16 +1,15 @@
-import { Tabs } from "expo-router";
-import type { ComponentType } from "react";
-import { View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { recruiterTabs } from "../../../constants/tabs";
 import {
-  colors,
   getTabBarIconStyle,
   getTabBarItemStyle,
   getTabBarStyle,
   getTabIconColor,
   getTabIconContainerStyle,
-} from "../../../constants/theme";
+} from "@/constants/theme";
+import { Tabs } from "expo-router";
+import type { ComponentType } from "react";
+import { View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { recruiterTabs } from "../../../constants/tabs";
 
 type TabIconProps = {
   focused: boolean;
@@ -41,14 +40,8 @@ export default function RecruiterTabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarLabelVisibilityMode: "labeled",
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.dark,
-        tabBarStyle: {
-          ...getTabBarStyle(insets.bottom),
-          borderTopWidth: 0,
-          elevation: 0,
-        },
+        tabBarLabelVisibilityMode: "unlabeled",
+        tabBarStyle: getTabBarStyle(insets.bottom),
         tabBarItemStyle: getTabBarItemStyle(),
         tabBarIconStyle: getTabBarIconStyle(),
       }}

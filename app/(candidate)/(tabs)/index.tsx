@@ -2,6 +2,7 @@ import { ApplicationCard } from "@/components/candidate-home/ApplicationCard";
 import { JobCard } from "@/components/candidate-home/JobCard";
 import { MetricCard } from "@/components/candidate-home/MetricCard";
 import { candidateHomeMock } from "@/mocks/candidate-home";
+import { useRouter } from "expo-router";
 import { styled } from "nativewind";
 import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import {
@@ -37,6 +38,7 @@ const metricPalette = [
 
 export default function CandidateHomeScreen() {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const { user, metrics, nextAction, recommendedJobs, recentApplications } =
     candidateHomeMock;
 
@@ -62,10 +64,12 @@ export default function CandidateHomeScreen() {
             </Text>
           </View>
 
-          <Image
-            source={{ uri: user.avatar }}
-            className="h-14 w-14 rounded-full"
-          />
+          <TouchableOpacity onPress={() => router.push("/profile")}>
+            <Image
+              source={{ uri: user.avatar }}
+              className="h-14 w-14 rounded-full"
+            />
+          </TouchableOpacity>
         </View>
 
         <ScrollView horizontal className="mt-8 flex-row min-w-full w-full">
@@ -112,7 +116,10 @@ export default function CandidateHomeScreen() {
             </Text>
           </View>
 
-          <TouchableOpacity className="mt-5 self-start rounded-full bg-blue-600 px-4 py-3">
+          <TouchableOpacity
+            onPress={() => router.push("/assessment/start")}
+            className="mt-5 self-start rounded-full bg-blue-600 px-4 py-3"
+          >
             <Text className="text-[14px] font-semibold text-white">
               Continue
             </Text>
@@ -129,6 +136,14 @@ export default function CandidateHomeScreen() {
                 Based on your profile
               </Text>
             </View>
+            <TouchableOpacity
+              onPress={() => router.push("/recommendations")}
+              className="pb-1"
+            >
+              <Text className="text-[13px] font-semibold text-blue-600">
+                See all
+              </Text>
+            </TouchableOpacity>
           </View>
 
           <ScrollView
@@ -137,7 +152,12 @@ export default function CandidateHomeScreen() {
             contentContainerStyle={{ paddingRight: 8 }}
           >
             {recommendedJobs.map((job) => (
-              <JobCard key={job.id} job={job} />
+              <TouchableOpacity
+                key={job.id}
+                onPress={() => router.push(`/job/${job.id}`)}
+              >
+                <JobCard job={job} />
+              </TouchableOpacity>
             ))}
           </ScrollView>
         </View>
@@ -152,8 +172,20 @@ export default function CandidateHomeScreen() {
 
           <View className="mt-4 gap-3">
             {recentApplications.map((application) => (
-              <ApplicationCard key={application.id} application={application} />
+              <TouchableOpacity
+                key={application.id}
+                onPress={() => router.push(`/applications/${application.id}`)}
+              >
+                <ApplicationCard application={application} />
+              </TouchableOpacity>
             ))}
+          </View>
+          <View className="mt-3 flex-row justify-end">
+            <TouchableOpacity onPress={() => router.push("/applications")}>
+              <Text className="text-[13px] font-semibold text-blue-600">
+                See all applications
+              </Text>
+            </TouchableOpacity>
           </View>
         </View>
       </ScrollView>
